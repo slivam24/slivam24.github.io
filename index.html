@@ -64,7 +64,7 @@ header p { margin: 0; color: var(--muted); }
   border-radius: 10px; padding: 9px 14px; margin: 0 0 18px; font-size: .93rem;
 }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.grid { display: grid; gap: 12px; }
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
@@ -74,10 +74,10 @@ header p { margin: 0; color: var(--muted); }
   flex: none; width: 36px; height: 36px; border-radius: 9px;
   display: grid; place-items: center; font-size: 1.2rem; background: var(--accent-soft);
 }
-.card h3 { margin: 0; font-size: 1.02rem; line-height: 1.25; }
+.card h3 { display: inline; margin: 0 8px 0 0; font-size: 1.02rem; line-height: 1.25; }
 .meta { font-size: .8rem; color: var(--muted); }
 .badge {
-  margin-left: auto; align-self: flex-start; flex: none;
+  display: inline-block; vertical-align: text-bottom;
   font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
 }
 .b-warn { background: var(--warn-soft); color: var(--warn); }
@@ -90,6 +90,7 @@ header p { margin: 0; color: var(--muted); }
 details { font-size: .92rem; }
 summary { cursor: pointer; font-weight: 600; color: var(--muted); }
 summary:hover { color: var(--text); }
+details h4 { margin: 8px 0 0; font-size: inherit; }
 details ol { margin: 6px 0 2px; padding-left: 1.3em; }
 details li { margin: 2px 0; }
 details p { margin: 4px 0 0; }
@@ -98,7 +99,7 @@ kbd {
   border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--bg);
 }
 
-.actions { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: .88rem; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: .88rem; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: .9rem;
   padding: 6px 14px; border-radius: 8px; background: var(--btn); color: var(--btn-text);
@@ -106,6 +107,13 @@ kbd {
 .btn:hover { filter: brightness(1.15); }
 .actions a:not(.btn) { color: var(--muted); }
 .actions a:not(.btn):hover { color: var(--accent); }
+
+@media (min-width: 760px) {
+  .card { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; }
+  .card > * { grid-column: 1 / -1; }
+  .card > .card-head { grid-column: 1; }
+  .card > .actions { grid-column: 2; }
+}
 
 footer { padding: 22px 0 32px; color: var(--muted); font-size: .85rem; }
 footer p { margin: 0 0 4px; }
@@ -127,12 +135,18 @@ footer p { margin: 0 0 4px; }
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">📝</div>
-      <div><h3>Přihlášky na turnaje</h3><div class="meta">Turnaje · pro pořadatele a hráče</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Přihlášky na turnaje</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">Turnaje · pro pořadatele a hráče</div></div>
     </div>
-    <p>Online přihlašování s našeptáváním z listiny LOK. Pořadatel má administraci s exportem do Swiss-Manageru.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/Prihlasovaci_formular/">Otevřít</a>
+      <a href="https://github.com/slivam24/Prihlasovaci_formular#readme">Návod</a>
+      <a href="https://github.com/slivam24/Prihlasovaci_formular/issues">Nahlásit chybu</a>
+    </div>
+    <p>Hráč se tu přihlásí na turnaj, pořadatel tu přihlášky sbírá a spravuje.</p>
     <details>
-      <summary>Jak na to</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Hráč najde turnaj, vyplní krátký formulář a dostane potvrzení e-mailem. Pořadatel nemusí přihlášky přepisovat z e-mailů: má je na jednom místě a před turnajem je přenese do Swiss-Manageru.</p>
+      <h4>Jak na to</h4>
       <ol>
         <li><strong>Hráč:</strong> vybere turnaj a začne psát své jméno. Ročník, klub a ELO se doplní samy.</li>
         <li>Přijde mu potvrzovací e-mail s odkazem pro pozdější změnu nebo odhlášení.</li>
@@ -140,22 +154,23 @@ footer p { margin: 0 0 4px; }
         <li>Před turnajem stáhne export pro Swiss-Manager a seznam k prezenci.</li>
       </ol>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/Prihlasovaci_formular/">Otevřít</a>
-      <a href="https://github.com/slivam24/Prihlasovaci_formular#readme">Návod</a>
-      <a href="https://github.com/slivam24/Prihlasovaci_formular/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">🔀</div>
-      <div><h3>Švýcar</h3><div class="meta">Turnaje · pro rozhodčí</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Losování turnaje</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">Švýcar · pro rozhodčí</div></div>
     </div>
-    <p>Řízení turnajů jednotlivců i družstev: švýcar podle FIDE i každý s každým, výsledky z mobilu, pořadí a tisk. Funguje offline.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/Easy_svycar/">Otevřít</a>
+      <a href="https://github.com/slivam24/Easy_svycar#readme">Návod</a>
+      <a href="https://github.com/slivam24/Easy_svycar/issues">Nahlásit chybu</a>
+    </div>
+    <p>Program pro rozhodčího: vylosuje kola, zapíše výsledky a spočítá pořadí.</p>
     <details>
-      <summary>Jak na to</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Hodí se, když pořádáš turnaj jednotlivců nebo družstev a chceš ho celý odřídit v jedné aplikaci, třeba i z mobilu a bez internetu. Není na seznamu programů schválených FIDE, takže u turnajů započítávaných na FIDE ověř losování jiným programem.</p>
+      <h4>Jak na to</h4>
       <ol>
         <li>Založ turnaj, vyber systém (švýcar nebo každý s každým) a zadej hráče nebo družstva.</li>
         <li>Vylosuj kolo a zadávej výsledky velkými tlačítky 1–0, ½, 0–1.</li>
@@ -163,66 +178,69 @@ footer p { margin: 0 0 4px; }
         <li>Turnaj si průběžně zálohuj do souboru. Data jsou jen v tvém zařízení.</li>
       </ol>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/Easy_svycar/">Otevřít</a>
-      <a href="https://github.com/slivam24/Easy_svycar#readme">Návod</a>
-      <a href="https://github.com/slivam24/Easy_svycar/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">🖨️</div>
-      <div><h3>Šachový tisk</h3><div class="meta">Turnaje · pro rozhodčí</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Tisk z chess-results</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">Turnaje · pro rozhodčí</div></div>
     </div>
-    <p>Tisk z chess-results.com: startovní listina, los na nástěnku, výsledkové lístky, pořadí i družstva.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/print-chess-results/">Otevřít</a>
+      <a href="https://github.com/slivam24/print-chess-results#n%C3%A1vod-k-pou%C5%BEit%C3%AD">Návod</a>
+      <a href="https://github.com/slivam24/print-chess-results/issues">Nahlásit chybu</a>
+    </div>
+    <p>Vytiskne los, pořadí nebo startovní listinu turnaje, který je na chess-results.com.</p>
     <details>
-      <summary>Jak na to</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Hodí se, když turnaj řídíš v jiném programu, výsledky nahráváš na chess-results.com a potřebuješ v sále vyvěsit čitelné papíry. Turnaj se tu neřídí, jen se z něj tiskne.</p>
+      <h4>Jak na to</h4>
       <ol>
         <li>Vlož odkaz na turnaj na chess-results.com a stáhni data.</li>
         <li>Vyber výstup a klikni na <strong>Tisknout</strong>.</li>
         <li>Po dalším kole stačí <strong>Aktualizovat data</strong>.</li>
       </ol>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/print-chess-results/">Otevřít</a>
-      <a href="https://github.com/slivam24/print-chess-results#n%C3%A1vod-k-pou%C5%BEit%C3%AD">Návod</a>
-      <a href="https://github.com/slivam24/print-chess-results/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">📺</div>
-      <div><h3>Dashboard do sálu</h3><div class="meta">Turnaje · na televizi nebo projektor</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Los a pořadí na obrazovku</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">Turnaje · na televizi nebo projektor</div></div>
     </div>
-    <p>Los a pořadí dvou turnajů z chess-results.com vedle sebe na celou obrazovku, s obnovou každých 30 sekund.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/chess-ressults-dashboard/">Otevřít</a>
+      <a href="https://github.com/slivam24/chess-ressults-dashboard#readme">Návod</a>
+      <a href="https://github.com/slivam24/chess-ressults-dashboard/issues">Nahlásit chybu</a>
+    </div>
+    <p>Ukazuje hráčům v sále los a pořadí z chess-results.com na televizi nebo projektoru.</p>
     <details>
-      <summary>Jak na to</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Pustíš ji na počítači připojeném k televizi a necháš běžet. Hráči vidí, kde a s kým hrají, a výsledky se doplňují samy. Turnaj musí být nahraný na chess-results.com.</p>
+      <h4>Jak na to</h4>
       <ol>
         <li>Zadej čísla nebo odkazy dvou turnajů z chess-results.com.</li>
         <li>Zvol <strong>Zobrazit na celou obrazovku</strong>.</li>
         <li>Klávesy: <kbd>L</kbd> los, <kbd>P</kbd> pořadí, <kbd>O</kbd> obojí, <kbd>+</kbd>/<kbd>−</kbd> písmo.</li>
       </ol>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/chess-ressults-dashboard/">Otevřít</a>
-      <a href="https://github.com/slivam24/chess-ressults-dashboard#readme">Návod</a>
-      <a href="https://github.com/slivam24/chess-ressults-dashboard/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">✍️</div>
-      <div><h3>Zápis o utkání</h3><div class="meta">Družstva · pro rozhodčí a kapitány</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Zápis o utkání družstev</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">Družstva · pro rozhodčí a kapitány</div></div>
     </div>
-    <p>Náhrada papírového zápisu. Soupisky z chess.cz, podpisy prstem na tabletu, na konci PDF k odeslání.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/zapis-o-utkani/">Otevřít</a>
+      <a href="https://github.com/slivam24/zapis-o-utkani#readme">Návod</a>
+      <a href="https://github.com/slivam24/zapis-o-utkani/issues">Nahlásit chybu</a>
+    </div>
+    <p>Zápis o utkání vyplníš na tabletu, mobilu nebo počítači místo na papír.</p>
     <details>
-      <summary>Jak na to</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Je pro rozhodčí a kapitány v soutěžích družstev. Hráče vybíráš ze soupisek, podepisuje se prstem a na konci máš hotové PDF, které pošleš vedoucímu soutěže. Tahy partií se tu nezapisují.</p>
+      <h4>Jak na to</h4>
       <ol>
         <li>Vyber soutěž, kolo a zápas, pak zaškrtni hráče ze soupisky.</li>
         <li>Zadávej výsledky, součet se počítá sám.</li>
@@ -231,22 +249,24 @@ footer p { margin: 0 0 4px; }
       </ol>
       <p>Tip: na telefonu jde aplikaci přidat na plochu jako ikonu.</p>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/zapis-o-utkani/">Otevřít</a>
-      <a href="https://github.com/slivam24/zapis-o-utkani#readme">Návod</a>
-      <a href="https://github.com/slivam24/zapis-o-utkani/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">♟️</div>
-      <div><h3>PGN editor</h3><div class="meta">Partie · web i Android</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Zápis a úprava partií (PGN)</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">PGN editor · web i Android</div></div>
     </div>
-    <p>Zápis a úprava partií v PGN. Navíc výuka a tréninky pro začátečníky. Běží v prohlížeči, nebo jako aplikace pro Android bez internetu.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/pgn-editor/">Otevřít</a>
+      <a href="https://github.com/slivam24/pgn-editor/releases/latest">Stáhnout pro Android</a>
+      <a href="https://github.com/slivam24/pgn-editor#readme">Návod</a>
+      <a href="https://github.com/slivam24/pgn-editor/issues">Nahlásit chybu</a>
+    </div>
+    <p>Přehraješ na šachovnici svou partii, doplníš poznámky a uložíš ji.</p>
     <details>
-      <summary>Web nebo Android?</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Je pro každého, kdo si chce partie uchovat nebo rozebrat. PGN je běžný formát, který otevřou i jiné šachové programy. Najdeš tu i výuku a tréninky pro začátečníky.</p>
+      <h4>Web nebo Android?</h4>
       <p><strong>Webová verze</strong> se otevře hned, nic se neinstaluje. Partie se ukládají jen v daném prohlížeči a se zařízením se nesdílejí. Přenést je jde zálohou v Nastavení.</p>
       <p><strong>Aplikace pro Android:</strong></p>
       <ol>
@@ -256,24 +276,25 @@ footer p { margin: 0 0 4px; }
       </ol>
       <p>Novou verzi stačí nainstalovat přes starou, partie zůstanou.</p>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/pgn-editor/">Otevřít</a>
-      <a href="https://github.com/slivam24/pgn-editor/releases/latest">Stáhnout pro Android</a>
-      <a href="https://github.com/slivam24/pgn-editor#readme">Návod</a>
-      <a href="https://github.com/slivam24/pgn-editor/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
   <article class="card">
     <div class="card-head">
       <div class="emoji" aria-hidden="true">📷</div>
-      <div><h3>Partie z fotky partiáře</h3><div class="meta">Partie · pro hráče a rozhodčí</div></div>
-      <span class="badge b-warn">Ve vývoji</span>
+      <div><h3>Partiář z fotky do PGN</h3><span class="badge b-warn">Testovací provoz</span><div class="meta">Partie · pro hráče a rozhodčí</div></div>
     </div>
-    <p>Přečte tahy z fotky ručně psaného partiáře, ověří je podle pravidel a uloží partii do PGN. Umí i všechny partiáře z turnaje najednou.</p>
+    <div class="actions">
+      <a class="btn" href="https://slivam24.github.io/Photo-to-PGN/">Otevřít</a>
+      <a href="https://slivam24.github.io/Photo-to-PGN/web/turnaj.html">Celý turnaj</a>
+      <a href="https://github.com/slivam24/Photo-to-PGN#readme">Návod</a>
+      <a href="https://github.com/slivam24/Photo-to-PGN/issues">Nahlásit chybu</a>
+    </div>
+    <p>Vyfotíš ručně psaný partiář a aplikace z něj přepíše partii do počítače.</p>
     <p class="note">Rukopis se čte těžko, počítej s ručními opravami. Čtení přes Claude je přesnější.</p>
     <details>
-      <summary>Jak na to</summary>
+      <summary>K čemu to je a jak na to</summary>
+      <p>Ušetří ti přepisování tahů z papíru. Co nepřečte jistě, ukáže a ty to opravíš. Výsledek je soubor PGN, který otevřeš v jiném šachovém programu. Pořadatel může zpracovat partiáře z celého turnaje najednou.</p>
+      <h4>Jak na to</h4>
       <ol>
         <li>Vyfoť celý list rovně shora, ostře a bez stínu. Podpisy zakryj při focení, nebo je schovej v aplikaci.</li>
         <li>Klikni na <strong>Přečíst přes Claude</strong>, nebo na <strong>Přečíst partiář</strong> (Google).</li>
@@ -282,12 +303,6 @@ footer p { margin: 0 0 4px; }
       </ol>
       <p>Fotka se ke čtení posílá službě Google nebo Claude. Počet čtení za den je omezený.</p>
     </details>
-    <div class="actions">
-      <a class="btn" href="https://slivam24.github.io/Photo-to-PGN/">Otevřít</a>
-      <a href="https://slivam24.github.io/Photo-to-PGN/web/turnaj.html">Celý turnaj</a>
-      <a href="https://github.com/slivam24/Photo-to-PGN#readme">Návod</a>
-      <a href="https://github.com/slivam24/Photo-to-PGN/issues">Nahlásit chybu</a>
-    </div>
   </article>
 
 </div>
